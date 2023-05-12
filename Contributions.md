@@ -39,7 +39,7 @@ Welcome to the Unity Vorbis plugin contribution guide. This guide will help you 
 
 ## Building the Project
 
-Refer to the "Build process" section in the README to understand how to build the project for different operating systems.
+Refer to the [Buiding from Source](https://github.com/gindemit/unity-wrapper-vorbis/wiki/Building-from-Source) wiki page to understand how to build the project for different operating systems.
 
 ## Submitting Bugs
 
