@@ -16,10 +16,10 @@ Our plugin supports a range of functionalities, including:
 
 To get started, check out the following resources:
 
-- **[Installation Guide](Installation Guide)**: Step-by-step instructions on how to install the Unity Vorbis Plugin.
-- **[Usage Guide](Usage Guide)**: Detailed guide on how to use the plugin in your Unity project.
-- **[API Reference](API Reference)**: In-depth explanations of the API functions, parameters, and return types.
-- **[Building from Source](Building from Source)**: Instructions on how to build the plugin from source for different operating systems.
+- **[Installation Guide](https://github.com/gindemit/unity-wrapper-vorbis/wiki/Installation-Guide)**: Step-by-step instructions on how to install the Unity Vorbis Plugin.
+- **[Usage Guide](https://github.com/gindemit/unity-wrapper-vorbis/wiki/Usage-Guide)**: Detailed guide on how to use the plugin in your Unity project.
+- **[API Reference](https://github.com/gindemit/unity-wrapper-vorbis/wiki/API-Reference)**: In-depth explanations of the API functions, parameters, and return types.
+- **[Building from Source](https://github.com/gindemit/unity-wrapper-vorbis/wiki/Building-from-Source)**: Instructions on how to build the plugin from source for different operating systems.
 
 If you encounter any issues while using the plugin, check out our [Troubleshooting/FAQ](link-to-wiki-page) page. We're also open to contributions from the community, so feel free to visit our [Contributing](link-to-wiki-page) page if you're interested in improving the Unity Vorbis Plugin.
 
