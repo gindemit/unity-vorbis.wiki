@@ -1,74 +1,29 @@
-**Build on Windows for Windows operating system (x64-Debug, x64-Release, x86-Debug, x86-Release)**: 
+**Building on Windows for the Windows Operating System (x64-Debug, x64-Release, x86-Debug, x86-Release)**: 
 
-The easiest way to build the plugin on Windows is to open it in VisualStudio (make sure the CMake addon is installed) and run build all.
-The CMakeLists.txt file is in "unity-vorbis/projects/CMake/" directory.
-Depending on the selected in VisualStudio configuration the VorbisPlugin.dll will be in "unity-vorbis/projects/CMake/out/build/[selected_configuration]"
-For example if the selected configuration is x64-Debug then the VorbisPlugin.dll are stored in "unity-vorbis/projects/CMake/out/build/x64-Debug" folder
+To build the plugin on Windows most conveniently, follow these steps:
 
-**Build on Windows for Android operating system**:
+1. Open the project in Visual Studio (ensure the CMake addon is installed).
+2. Run the 'build all' command. 
+3. The CMakeLists.txt file is located in the "unity-vorbis/projects/CMake/" directory. 
+4. Depending on the configuration selected in Visual Studio, the VorbisPlugin.dll will be found in "unity-vorbis/projects/CMake/out/build/[selected_configuration]". 
+5. For instance, if the selected configuration is x64-Debug, then the VorbisPlugin.dll will be stored in the "unity-vorbis/projects/CMake/out/build/x64-Debug" folder.
 
-Open the project in AndroidStudio ("unity-vorbis/projects/Android/" folder)
-Make sure that the Adroid SDK and Android NDK are installed.
-If you want to build for multiple ABIs, you need to add it to the build.gradle file:
-```abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86'```
+**Building on Windows for the Android Operating System**:
 
-Run Build->Make Project menu item.
-1. If you get a fatal error: 'ogg/ogg.h' file not found, you can workaround it by copying the ogg.h and os_types.h files from 
-unity-vorbis\dependency\ogg\include\ogg\
-to
-unity-vorbis\projects\Android\app\.cxx\cmake\debug\[TARGET_ABI]\ogg_build\include\ogg\
-2. If you receive linker error that vorbis_encode_init_vbr could not be resolved, then open the
-"unity-vorbis\dependency\vorbis\lib\CMakeLists.txt" file and comment out the if(WIN32) and endif() lines, it sould look like this:
+Here's how you can build the project for Android:
+
+1. Open the project in Android Studio (it's in the "unity-vorbis/projects/Android/" directory).
+2. Ensure that both the Android SDK and Android NDK are installed. 
+3. To build for multiple ABIs, add them to the build.gradle file as follows: `abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86'`.
+4. Run the 'Build->Make Project' menu item.
+5. In case of a fatal error: 'ogg/ogg.h' file not found, this can be circumvented by copying the ogg.h and os_types.h files from the directory "unity-vorbis\dependency\ogg\include\ogg\" to "unity-vorbis\projects\Android\app\.cxx\cmake\debug\[TARGET_ABI]\ogg_build\include\ogg\".
+6. If a linker error stating that vorbis_encode_init_vbr could not be resolved appears, open the "unity-vorbis\dependency\vorbis\lib\CMakeLists.txt" file and comment out the if(WIN32) and endif() lines. The code should look like this:
 ```
 #if(WIN32)
     list(APPEND VORBIS_SOURCES vorbisenc.c)
 #endif()
 ```
-I have no idea why vorbis plugin developers include the vorbisenc.c file only for Windows.
-The code above will include the vorbisenc.c file to the Vorbis library.
+7. For some reason, the vorbis plugin developers only include the vorbisenc.c file for Windows. The code above will include this file in the Vorbis library.
+8. By default, you'll get the debug versions of the libraries. To build the release versions, you need to run the Gradle task "compileReleaseSources". To do this, click the Gradle menu on the top right side of Android Studio and navigate to "Android->app->Tasks->build->compileReleaseSources".
+9. The output libraries can be found in the following directories: ```unity-vorbis\projects\Android\app\build\intermediates\cmake\[debug OR release]\obj\[TARGET ABI]\```.
 
-By default you'll get the debug versions of the libraries. To build the release versions you need to run the gradle task "compileReleaseSources". To do so you need to
-click gradle menu on top right side of Android Studio and go to "Android->app->Tasks->build->compileReleaseSources"
-
-The output libraries you'll find in following folders:
-```unity-vorbis\projects\Android\app\build\intermediates\cmake\[debug OR release]\obj\[TARGET ABI]\```
-
-**Build on MacOS for Mac OSX operating system**:
-
-Install CMake. Open the "unity-vorbis/projects/CMake" folder and generate xCode project.
-From terminal:
-if cmake is not installed (to check type "cmake" in terminal) then install it: 
-```
-brew install cmake
-```
-Then go to "unity-vorbis/projects/CMake" directory and run:
-```
-cmake -S . -B ./buildOSX -G Xcode -DVORBIS_OSX=1
-```
-To build the project from terminal you can run:
-```
-cmake --build ./buildOSX --config Release
-```
-After successful build you can find the static libraries for iOS in VorbisPluginBuild folder.
-
-
-**Build on MacOS for iOS operating system**:
-
-To build for iOS you need to initialize the iOS Toolchain submodule under dependency folder.
-Install CMake. Open the "unity-vorbis/projects/CMake" folder and generate xCode project.
-From terminal:
-if cmake is not installed (to check type "cmake" in terminal) then install it: 
-```
-brew install cmake
-```
-Then go to "unity-vorbis/projects/CMake" directory and run:
-```
-cmake -S . -B ./buildIOS -G Xcode -DCMAKE_TOOLCHAIN_FILE=../../dependency/cmake-ios-toolchain/ios.toolchain.cmake -DPLATFORM=OS64 -DVORBIS_IOS=1
-```
-To build the project from terminal you can run:
-```
-cmake --build ./buildIOS --config Release --target VorbisPlugin
-```
-Or you can open the xCode project located in buildIOS directory. In xCode select VorbisPlugin->Any iOS Device (arm64). Build it. After successful build you can find the static libraries for iOS in VorbisPluginBuild folder. You can open the directory in finder and copy the libraries to your Unity project.
-Notice that the libraries are build with arm64 architecture only (iPhone 6+). If you need to build also for armv7, you need to select in xCode standart libraries under Build Settings Architectures for VorbisPlugin build target.
-By default the build will create Debug libraries. To build Release ones you need in xCode modify the current scheme: Product->Scheme-Edit Scheme... and change the build configuration.
