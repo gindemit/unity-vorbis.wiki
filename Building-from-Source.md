@@ -30,6 +30,31 @@ Here's how you can build the project for Android:
 9. The output libraries can be found in the following directories: ```unity-vorbis\projects\Android\app\build\intermediates\cmake\[debug OR release]\obj\[TARGET ABI]\```.
 
 
+## Building for MacOS on Mac OSX Operating System:
+
+This section guides you through the process of building a plugin for MacOS on Mac OSX operating system using CMake. 
+
+First, ensure that CMake is installed on your system. If you're unsure, you can check if CMake is already installed by typing `cmake` in the terminal. If it's not installed, use the following command to install it:
+
+```bash
+brew install cmake
+```
+
+Once CMake is installed, navigate to the "unity-vorbis/projects/CMake" directory. From this directory, you can generate the xCode project using the following command:
+
+```bash
+cmake -S . -B ./buildOSX -G Xcode -DVORBIS_OSX=1
+```
+
+With the project now set up, you can build it directly from the terminal. Use the following command to build the project:
+
+```bash
+cmake --build ./buildOSX --config Release
+```
+
+Once the build process is successful, you will find the static libraries for iOS in the `VorbisPluginBuild` folder.
+
+
 ## Building for the iOS Operating System on MacOS:
 
 To create a build for iOS, it's necessary to initialize the iOS Toolchain submodule found in the dependency folder. CMake must also be installed. 
