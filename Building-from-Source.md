@@ -27,3 +27,33 @@ Here's how you can build the project for Android:
 8. By default, you'll get the debug versions of the libraries. To build the release versions, you need to run the Gradle task "compileReleaseSources". To do this, click the Gradle menu on the top right side of Android Studio and navigate to "Android->app->Tasks->build->compileReleaseSources".
 9. The output libraries can be found in the following directories: ```unity-vorbis\projects\Android\app\build\intermediates\cmake\[debug OR release]\obj\[TARGET ABI]\```.
 
+
+**Building for the iOS Operating System on MacOS**:
+
+To create a build for iOS, it's necessary to initialize the iOS Toolchain submodule found in the dependency folder. CMake must also be installed. 
+
+Follow these steps to complete the process:
+
+1. **Verify the Installation of CMake**: Open your terminal and type `"cmake"`. If CMake is not installed, the terminal will not recognize the command. In this case, install it by running the following command:
+```
+brew install cmake
+```
+
+2. **Navigate to the CMake Directory**: Once CMake is installed, go to the `unity-vorbis/projects/CMake` directory.
+
+3. **Generate an xCode Project**: Run the following command to generate an xCode project:
+```
+cmake -S . -B ./buildIOS -G Xcode -DCMAKE_TOOLCHAIN_FILE=../../dependency/cmake-ios-toolchain/ios.toolchain.cmake -DPLATFORM=OS64 -DVORBIS_IOS=1
+```
+
+4. **Build the Project**: You can build the project from the terminal using the following command:
+```
+cmake --build ./buildIOS --config Release --target VorbisPlugin
+```
+Alternatively, you can open the xCode project located in the `buildIOS` directory. Within xCode, select `VorbisPlugin->Any iOS Device (arm64)` and build it.
+
+5. **Locating the Static Libraries**: After a successful build, you can find the static libraries for iOS in the `VorbisPluginBuild` folder. Open this directory in Finder and copy the libraries to your Unity project.
+
+Please note that these libraries are built with the arm64 architecture only (compatible with iPhone 6 and newer). If you need to build for armv7, you must select standard libraries under 'Build Settings Architectures' for the VorbisPlugin build target within xCode.
+
+By default, the build process will create Debug libraries. If you need Release libraries, modify the current scheme in xCode by navigating to `Product->Scheme->Edit Scheme` and changing the build configuration.
