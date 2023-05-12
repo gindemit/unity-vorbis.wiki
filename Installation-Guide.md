@@ -23,4 +23,4 @@ The Unity Vorbis Plugin is simple to install and integrate into your Unity proje
 
 You have now successfully installed the Unity Vorbis Plugin! You can start using the plugin's functions to load, save, and manipulate OGG Vorbis audio files in your Unity project.
 
-For more detailed instructions on how to use the plugin, visit our [Usage Guide](link-to-wiki-page).
+For more detailed instructions on how to use the plugin, visit our [Usage Guide](https://github.com/gindemit/unity-wrapper-vorbis/wiki/Usage-Guide).
