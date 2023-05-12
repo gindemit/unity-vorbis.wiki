@@ -30,8 +30,8 @@ float quality = 0.4f; // optional parameter, values from 0 to 1
 byte[] bytes = OggVorbis.VorbisPlugin.GetOggVorbis(sourceAudioClip, quality);
 ```
 5. **Reading from file as from stream (C# API, not fully tested)**:
-This function is currently not well tested. If you're interested in using this feature, please refer to the [API Reference](link-to-wiki-page) for more details.
+This function is currently not well tested. If you're interested in using this feature, please refer to the [API Reference](https://github.com/gindemit/unity-wrapper-vorbis/wiki/API-Reference) for more details.
 
 Please note that when specifying the quality parameter while saving or serializing, a value of 0 corresponds to the lowest quality and a value of 1 corresponds to the highest quality. For more details on the quality parameter, refer to the [official Vorbis documentation](https://xiph.org/vorbis/doc/vorbisenc/overview.html).
 
-For a more comprehensive understanding of each function and its parameters, please visit the [API Reference](link-to-wiki-page).
+For a more comprehensive understanding of each function and its parameters, please visit the [API Reference](https://github.com/gindemit/unity-wrapper-vorbis/wiki/API-Reference).
