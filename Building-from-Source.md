@@ -1,4 +1,6 @@
-**Building on Windows for the Windows Operating System (x64-Debug, x64-Release, x86-Debug, x86-Release)**: 
+#Building from Source
+
+##Building on Windows for the Windows Operating System (x64-Debug, x64-Release, x86-Debug, x86-Release)**: 
 
 To build the plugin on Windows most conveniently, follow these steps:
 
@@ -8,7 +10,7 @@ To build the plugin on Windows most conveniently, follow these steps:
 4. Depending on the configuration selected in Visual Studio, the VorbisPlugin.dll will be found in "unity-vorbis/projects/CMake/out/build/[selected_configuration]". 
 5. For instance, if the selected configuration is x64-Debug, then the VorbisPlugin.dll will be stored in the "unity-vorbis/projects/CMake/out/build/x64-Debug" folder.
 
-**Building on Windows for the Android Operating System**:
+##Building on Windows for the Android Operating System**:
 
 Here's how you can build the project for Android:
 
@@ -28,7 +30,7 @@ Here's how you can build the project for Android:
 9. The output libraries can be found in the following directories: ```unity-vorbis\projects\Android\app\build\intermediates\cmake\[debug OR release]\obj\[TARGET ABI]\```.
 
 
-**Building for the iOS Operating System on MacOS**:
+##Building for the iOS Operating System on MacOS**:
 
 To create a build for iOS, it's necessary to initialize the iOS Toolchain submodule found in the dependency folder. CMake must also be installed. 
 
